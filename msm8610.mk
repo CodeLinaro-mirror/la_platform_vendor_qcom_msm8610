@@ -19,8 +19,10 @@ PRODUCT_COPY_FILES += device/qcom/msm8610/snd_soc_msm/snd_soc_msm_8x10_wcd:syste
 PRODUCT_COPY_FILES += \
     system/bluetooth/data/main.le.conf:system/etc/bluetooth/main.conf \
 
-#fstab.qcom
-PRODUCT_PACKAGES += fstab.qcom
+#fstab.qcom & init.qcom.spec.switch.rc
+PRODUCT_PACKAGES += fstab.qcom \
+    init.qcom.spec.switch.rc
+
 PRODUCT_COPY_FILES += \
     device/qcom/msm8610/WCNSS_cfg.dat:system/etc/firmware/wlan/prima/WCNSS_cfg.dat \
     device/qcom/msm8610/WCNSS_qcom_cfg.ini:system/etc/wifi/WCNSS_qcom_cfg.ini \
