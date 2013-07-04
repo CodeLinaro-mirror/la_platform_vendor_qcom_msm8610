@@ -26,3 +26,15 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8610/WCNSS_qcom_cfg.ini:system/etc/wifi/WCNSS_qcom_cfg.ini \
     device/qcom/msm8610/WCNSS_qcom_wlan_nv.bin:persist/WCNSS_qcom_wlan_nv.bin
 
+#LogSystem
+LogSystem := Logkit
+LogSystem += SystemAgent
+LogSystem += qlogd
+LogSystem += qlog-conf.xml
+LogSystem += wifi.cfg
+LogSystem += kernelevent.cfg
+LogSystem += diag_mdlog
+LogSystem += rootagent
+LogSystem += init.qcom.rootagent.sh
+
+PRODUCT_PACKAGES += $(LogSystem)
