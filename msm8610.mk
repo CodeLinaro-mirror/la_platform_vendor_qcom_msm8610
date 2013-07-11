@@ -43,3 +43,9 @@ LogSystem += rootagent
 LogSystem += init.qcom.rootagent.sh
 
 PRODUCT_PACKAGES += $(LogSystem)
+
+#ANT stack
+PRODUCT_PACKAGES += \
+    AntHalService \
+    libantradio \
+    antradio_app
