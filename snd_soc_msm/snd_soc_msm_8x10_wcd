@@ -1804,11 +1804,12 @@ SectionVerb
 	EnableSequence
 		'Internal FM RX Volume':1:0
 		'SEC_MI2S_RX Port Mixer INTERNAL_FM_TX':1:1
+                'MI2S_DL_HL Switch':1:1
 	EndSequence
 
 	DisableSequence
-		'Internal FM RX Volume':1:ZERO
 		'SEC_MI2S_RX Port Mixer INTERNAL_FM_TX':1:0
+                'MI2S_DL_HL Switch':1:0
 	EndSequence
 
 	# ALSA PCMs
@@ -1833,7 +1834,7 @@ SectionVerb
 
 	# ALSA PCMs
 	PlaybackPCM 5
-	CapturePCM 7
+	CapturePCM 6
 
 EndSection
 
@@ -1848,7 +1849,7 @@ SectionVerb
 
 	# ALSA PCMs
 	PlaybackPCM 5
-	CapturePCM 7
+	CapturePCM 6
 
 EndSection
 
@@ -1868,7 +1869,7 @@ SectionVerb
 
 	# ALSA PCMs
 	PlaybackPCM 5
-	CapturePCM 7
+	CapturePCM 6
 
 EndSection
 
@@ -1883,7 +1884,7 @@ SectionVerb
 
 	# ALSA PCMs
 	PlaybackPCM 5
-	CapturePCM 7
+	CapturePCM 6
 
 EndSection
 
@@ -2930,7 +2931,6 @@ SectionDevice
 
 	DisableSequence
 		'RX1 MIX1 INP1':0:ZERO
-		'RX1 Digital Volume':1:0
 		'DAC1 Switch':1:0
 	EndSequence
 
@@ -2945,16 +2945,36 @@ SectionDevice
 
 	EnableSequence
 		'RX1 MIX1 INP1':0:RX1
-		'RX2 MIX1 INP1':0:RX2
-		'HPHL DAC Switch':1:1
-		'RX1 Digital Volume':1:80
-		'RX2 Digital Volume':1:80
+		'DAC1 Switch':1:1
+		'IIR1 Band1':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Band2':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Band3':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Band4':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Band5':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Enable Band1':1:1
+		'IIR1 Enable Band2':1:1
+		'IIR1 Enable Band3':1:1
+		'IIR1 Enable Band4':1:1
+		'IIR1 Enable Band5':1:1
+		'IIR1 INP1 Volume':1:43
+		'RX1 MIX2 INP1':0:IIR1
+		'RX1 Digital Volume':1:68
 	EndSequence
 
 	DisableSequence
 		'RX1 MIX1 INP1':0:ZERO
-		'RX2 MIX1 INP1':0:ZERO
-		'HPHL DAC Switch':1:0
+		'RX1 MIX2 INP1':0:ZERO
+		'IIR1 Enable Band1':1:0
+		'IIR1 Enable Band2':1:0
+		'IIR1 Enable Band3':1:0
+		'IIR1 Enable Band4':1:0
+		'IIR1 Enable Band5':1:0
+		'IIR1 Band1':2:0x0 0x0 0x0 0x0 0x0
+		'IIR1 Band2':2:0x0 0x0 0x0 0x0 0x0
+		'IIR1 Band3':2:0x0 0x0 0x0 0x0 0x0
+		'IIR1 Band4':2:0x0 0x0 0x0 0x0 0x0
+		'IIR1 Band5':2:0x0 0x0 0x0 0x0 0x0
+		'DAC1 Switch':1:0
 	EndSequence
 
 	ACDBID	7:1
@@ -2967,9 +2987,14 @@ SectionDevice
 	Comment "TTY HCO Handset Rx device"
 
 	EnableSequence
+		'RX1 MIX1 INP1':0:RX1
+		'RX1 Digital Volume':1:67
+		'DAC1 Switch':1:1
 	EndSequence
 
 	DisableSequence
+		'RX1 MIX1 INP1':0:ZERO
+		'DAC1 Switch':1:0
 	EndSequence
 
 	ACDBID  37:1
@@ -3001,7 +3026,7 @@ SectionDevice
 	EndSequence
 
 	DisableSequence
-		'RX1 MIX1 INP1':0:ZERO
+		'RX3 MIX1 INP1':0:ZERO
 	EndSequence
 
 	ACDBID	15:1
@@ -3035,9 +3060,42 @@ SectionDevice
 	Comment "Headset Rx device for voice call"
 
 	EnableSequence
+		'RX1 MIX1 INP1':0:RX1
+		'RX2 MIX1 INP1':0:RX2
+		'HPHL DAC Switch':1:1
+		'IIR1 Band1':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Band2':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Band3':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Band4':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Band5':2:0x10000000 0x0 0x0 0x0 0x0
+		'IIR1 Enable Band1':1:1
+		'IIR1 Enable Band2':1:1
+		'IIR1 Enable Band3':1:1
+		'IIR1 Enable Band4':1:1
+		'IIR1 Enable Band5':1:1
+		'IIR1 INP1 Volume':1:43
+		'RX1 MIX2 INP1':0:IIR1
+		'RX2 MIX2 INP1':0:IIR1
+		'RX1 Digital Volume':1:68
+		'RX2 Digital Volume':1:68
 	EndSequence
 
 	DisableSequence
+		'RX1 MIX1 INP1':0:ZERO
+		'RX2 MIX1 INP1':0:ZERO
+		'HPHL DAC Switch':1:0
+		'IIR1 Enable Band1':1:0
+		'IIR1 Enable Band2':1:0
+		'IIR1 Enable Band3':1:0
+		'IIR1 Enable Band4':1:0
+		'IIR1 Enable Band5':1:0
+		'IIR1 Band1':2:0x0 0x0 0x0 0x0 0x0
+		'IIR1 Band2':2:0x0 0x0 0x0 0x0 0x0
+		'IIR1 Band3':2:0x0 0x0 0x0 0x0 0x0
+		'IIR1 Band4':2:0x0 0x0 0x0 0x0 0x0
+		'IIR1 Band5':2:0x0 0x0 0x0 0x0 0x0
+		'RX1 MIX2 INP1':0:ZERO
+		'RX2 MIX2 INP1':0:ZERO
 	EndSequence
 
 	ACDBID	10:1
@@ -3050,9 +3108,17 @@ SectionDevice
 	Comment "Speaker Headset Rx combo device"
 
 	EnableSequence
+		'RX3 MIX1 INP1':0:RX1
+		'RX1 MIX1 INP1':0:RX1
+		'RX2 MIX1 INP1':0:RX2
+		'HPHL DAC Switch':1:1
 	EndSequence
 
 	DisableSequence
+		'RX3 MIX1 INP1':0:ZERO
+		'RX1 MIX1 INP1':0:ZERO
+		'RX2 MIX1 INP1':0:ZERO
+		'HPHL DAC Switch':1:0
 	EndSequence
 
 	ACDBID	10:1
@@ -3125,13 +3191,13 @@ SectionDevice
 	Comment "Headset Tx device"
 
 	EnableSequence
-		'DEC1 MUX':0:ADC1
-		'DEC2 MUX':0:ADC2
+		'DEC1 MUX':0:ADC2
+		'IIR1 INP1 MUX':0:DEC1
 	EndSequence
 
 	DisableSequence
 		'DEC1 MUX':0:ZERO
-		'DEC2 MUX':0:ZERO
+		'IIR1 INP1 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	8:2
@@ -3144,9 +3210,11 @@ SectionDevice
 	Comment "Handset Tx device"
 
 	EnableSequence
+		'DEC1 MUX':0:ADC1
 	EndSequence
 
 	DisableSequence
+		'DEC1 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	4:2
@@ -3190,12 +3258,12 @@ SectionDevice
 
 	EnableSequence
 		'DEC1 MUX':0:ADC1
-		'DEC2 MUX':0:ADC2
+		'IIR1 INP1 MUX':0:DEC1
 	EndSequence
 
 	DisableSequence
 		'DEC1 MUX':0:ADC1
-		'DEC2 MUX':0:ADC2
+		'IIR1 INP1 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	4:2
@@ -3208,9 +3276,11 @@ SectionDevice
 	Comment "TTY VCO Handset Tx device"
 
 	EnableSequence
+		'DEC1 MUX':0:ADC1
 	EndSequence
 
 	DisableSequence
+		'DEC1 MUX':0:ZERO
 	EndSequence
 
 	ACDBID  36:2
@@ -3328,9 +3398,16 @@ SectionDevice
 	Comment "TTY Headset Rx device"
 
 	EnableSequence
+		'TTY Mode':0:VCO
+		'RX1 MIX1 INP1':0:RX1
+		'RX1 Digital Volume':1:67
+		'HPHL DAC Switch':1:1
 	EndSequence
 
 	DisableSequence
+		'TTY Mode':0:ZERO
+		'RX1 MIX1 INP1':0:ZERO
+		'HPHL DAC Switch':1:0
 	EndSequence
 
 	ACDBID	17:1
@@ -3343,9 +3420,13 @@ SectionDevice
 	Comment "TTY Headset Tx device"
 
 	EnableSequence
+		'TTY Mode':0:HCO
+		'DEC1 MUX':0:ADC2
 	EndSequence
 
 	DisableSequence
+		'TTY Mode':0:ZERO
+		'DEC1 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	16:2
@@ -3358,9 +3439,16 @@ SectionDevice
 	Comment "TTY Full Rx device"
 
 	EnableSequence
+		'TTY Mode':0:FULL
+		'RX1 MIX1 INP1':0:RX1
+		'RX1 Digital Volume':1:67
+		'HPHL DAC Switch':1:1
 	EndSequence
 
 	DisableSequence
+		'TTY Mode':0:ZERO
+		'RX1 MIX1 INP1':0:ZERO
+		'HPHL DAC Switch':1:0
 	EndSequence
 
 	ACDBID	17:1
@@ -3373,9 +3461,11 @@ SectionDevice
 	Comment "TTY Full Tx device"
 
 	EnableSequence
+		'DEC1 MUX':0:ADC2
 	EndSequence
 
 	DisableSequence
+		'DEC1 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	16:2
@@ -3567,18 +3657,14 @@ SectionDevice
 	Comment "PROXY Rx + Speaker Rx device combo device"
 
 	EnableSequence
-		'RX1 MIX1 INP1':0:RX1
-		'RX2 MIX1 INP1':0:RX2
-		'HPHL DAC Switch':1:1
+		'RX3 MIX1 INP1':0:RX1
 	EndSequence
 
 	DisableSequence
-		'RX1 MIX1 INP1':0:ZERO
-		'RX2 MIX1 INP1':0:ZERO
-		'HPHL DAC Switch':1:0
+		'RX3 MIX1 INP1':0:ZERO
 	EndSequence
 
-	ACDBID	15:1
+	ACDBID  15:1
 	EffectsMixerCTL "SRS TruMedia"
 
 EndSection
@@ -3588,9 +3674,15 @@ SectionDevice
 	Comment "PROXY Rx + Headphone Rx device combo device"
 
 	EnableSequence
+		'RX1 MIX1 INP1':0:RX1
+		'RX2 MIX1 INP1':0:RX2
+		'HPHL DAC Switch':1:1
 	EndSequence
 
 	DisableSequence
+		'RX1 MIX1 INP1':0:ZERO
+		'RX2 MIX1 INP1':0:ZERO
+		'HPHL DAC Switch':1:0
 	EndSequence
 
 	ACDBID	10:1
@@ -3603,9 +3695,17 @@ SectionDevice
 	Comment "PROXY Rx + Speaker Headset Rx combo device"
 
 	EnableSequence
+		'RX3 MIX1 INP1':0:RX1
+		'RX1 MIX1 INP1':0:RX1
+		'RX2 MIX1 INP1':0:RX2
+		'HPHL DAC Switch':1:1
 	EndSequence
 
 	DisableSequence
+		'RX3 MIX1 INP1':0:ZERO
+		'RX1 MIX1 INP1':0:ZERO
+		'RX2 MIX1 INP1':0:ZERO
+		'HPHL DAC Switch':1:0
 	EndSequence
 
 	ACDBID	10:1
@@ -3648,12 +3748,14 @@ SectionDevice
 	Comment "USB PROXY Rx + Speaker Rx device combo device"
 
 	EnableSequence
+		'RX3 MIX1 INP1':0:RX1
 	EndSequence
 
 	DisableSequence
+		'RX3 MIX1 INP1':0:ZERO
 	EndSequence
 
-	ACDBID	15:1
+	ACDBID  15:1
 	EffectsMixerCTL "SRS TruMedia"
 
 EndSection
@@ -3897,14 +3999,19 @@ SectionModifier
 	Name "Play FM"
 
 	EnableSequence
+	'Internal FM RX Volume':1:0
+	'SEC_MI2S_RX Port Mixer INTERNAL_FM_TX':1:1
+	'MI2S_DL_HL Switch':1:1
 	EndSequence
 
 	DisableSequence
+	'SEC_MI2S_RX Port Mixer INTERNAL_FM_TX':1:0
+	'MI2S_DL_HL Switch':1:0
 	EndSequence
 
 	# ALSA PCMs
 	PlaybackPCM 5
-	CapturePCM 7
+	CapturePCM 6
 
 EndSection
 
@@ -3924,7 +4031,7 @@ SectionModifier
 
 	# ALSA PCMs
 	PlaybackPCM 5
-	CapturePCM 7
+	CapturePCM 6
 
 EndSection
 
@@ -3944,7 +4051,7 @@ SectionModifier
 
 	# ALSA PCMs
 	PlaybackPCM 5
-	CapturePCM 7
+	CapturePCM 6
 
 EndSection
 
