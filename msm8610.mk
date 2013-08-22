@@ -16,6 +16,7 @@ $(call inherit-product, frameworks/native/build/phone-hdpi-512-dalvik-heap.mk)
 
 PRODUCT_NAME := msm8610
 PRODUCT_DEVICE := msm8610
+DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8610/overlay
 
 # Audio configuration file
 PRODUCT_COPY_FILES += \
