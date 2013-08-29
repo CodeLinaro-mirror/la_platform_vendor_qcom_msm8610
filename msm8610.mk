@@ -1,4 +1,5 @@
 TARGET_USES_QCOM_BSP := true
+TARGET_ENABLE_MSM8610 := true
 
 ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
