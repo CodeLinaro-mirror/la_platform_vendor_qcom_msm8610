@@ -1,4 +1,5 @@
 TARGET_USES_QCOM_BSP := true
+TARGET_ENABLE_MSM8610 := true
 
 ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
@@ -19,17 +20,17 @@ PRODUCT_DEVICE := msm8610
 
 # Audio configuration file
 PRODUCT_COPY_FILES += \
-    device/qcom/msm8610/audio_policy.conf:system/etc/audio_policy.conf \
+    device/qcom/msm8610/audio_policy.conf:system/etc/audio_policy.conf
 
 # audio UCM files
 PRODUCT_COPY_FILES += \
     device/qcom/msm8610/snd_soc_msm/snd_soc_msm_8x10_wcd:system/etc/snd_soc_msm/snd_soc_msm_8x10_wcd \
     device/qcom/msm8610/snd_soc_msm/snd_soc_msm_8x10_wcd_skuab:system/etc/snd_soc_msm/snd_soc_msm_8x10_wcd_skuab \
-    device/qcom/msm8610/snd_soc_msm/snd_soc_msm_8x10_wcd_skuaa:system/etc/snd_soc_msm/snd_soc_msm_8x10_wcd_skuaa \
+    device/qcom/msm8610/snd_soc_msm/snd_soc_msm_8x10_wcd_skuaa:system/etc/snd_soc_msm/snd_soc_msm_8x10_wcd_skuaa
 
 # Bluetooth configuration files
 PRODUCT_COPY_FILES += \
-    system/bluetooth/data/main.le.conf:system/etc/bluetooth/main.conf \
+    system/bluetooth/data/main.le.conf:system/etc/bluetooth/main.conf
 
 #fstab.qcom & init.qcom.spec.switch.rc
 PRODUCT_PACKAGES += fstab.qcom \
@@ -56,5 +57,6 @@ LogSystem += kernelevent.cfg
 LogSystem += diag_mdlog
 LogSystem += rootagent
 LogSystem += init.qcom.rootagent.sh
+LogSystem += cdrom_install.iso
 
 PRODUCT_PACKAGES += $(LogSystem)
