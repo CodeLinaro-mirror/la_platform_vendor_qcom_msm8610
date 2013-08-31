@@ -1352,7 +1352,7 @@ SectionVerb
 EndSection
 
 SectionVerb
-        Name "Voice2 CallBT SCO Rx"
+        Name "Voice2BT SCO Rx"
 
         EnableSequence
         EndSequence
@@ -1370,7 +1370,7 @@ SectionVerb
 EndSection
 
 SectionVerb
-        Name "Voice2 CallBT SCO Tx"
+        Name "Voice2BT SCO Tx"
 
         EnableSequence
                 'Internal BTSCO SampleRate':1:8000
@@ -1388,7 +1388,7 @@ SectionVerb
 EndSection
 
 SectionVerb
-        Name "Voice2 CallBT SCO WB Rx"
+        Name "Voice2BT SCO WB Rx"
 
         EnableSequence
         EndSequence
@@ -1406,7 +1406,7 @@ SectionVerb
 EndSection
 
 SectionVerb
-        Name "Voice2 CallBT SCO WB Tx"
+        Name "Voice2BT SCO WB Tx"
 
         EnableSequence
                 'Internal BTSCO SampleRate':1:16000
@@ -1424,7 +1424,7 @@ SectionVerb
 EndSection
 
 SectionVerb
-        Name "Voice2 CallPROXY Rx"
+        Name "Voice2PROXY Rx"
 
         EnableSequence
         EndSequence
@@ -1441,7 +1441,7 @@ SectionVerb
 EndSection
 
 SectionVerb
-        Name "Voice2 CallPROXY Tx"
+        Name "Voice2PROXY Tx"
 
         EnableSequence
                 'AFE_PCM_RX_Voice Mixer Voice2':1:1
@@ -2955,6 +2955,7 @@ SectionDevice
 
 	ACDBID	7:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -3018,6 +3019,7 @@ SectionDevice
 
 	ACDBID  37:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -3033,6 +3035,7 @@ SectionDevice
 
 	ACDBID	103:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -3042,16 +3045,17 @@ SectionDevice
 
 	EnableSequence
 		'RX3 MIX1 INP1':0:RX1
-		'RDAC4 MUX':0:RDAC4 RX3
+		'RDAC4 MUX':0:RX3
 	EndSequence
 
 	DisableSequence
 		'RX3 MIX1 INP1':0:ZERO
-		'RDAC4 MUX':0:RDAC4 RX2
+		'RDAC4 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	15:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -3073,6 +3077,7 @@ SectionDevice
 
 	ACDBID	10:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -3133,7 +3138,7 @@ SectionDevice
 		'RX1 MIX1 INP1':0:RX1
 		'RX2 MIX1 INP1':0:RX2
 		'HPHL DAC Switch':1:1
-		'RDAC4 MUX':0:RDAC4 RX3
+		'RDAC4 MUX':0:RX3
 	EndSequence
 
 	DisableSequence
@@ -3141,11 +3146,12 @@ SectionDevice
 		'RX1 MIX1 INP1':0:ZERO
 		'RX2 MIX1 INP1':0:ZERO
 		'HPHL DAC Switch':1:0
-		'RDAC4 MUX':0:RDAC4 RX2
+		'RDAC4 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	10:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -3161,6 +3167,7 @@ SectionDevice
 
 	ACDBID	26:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -3176,6 +3183,7 @@ SectionDevice
 
 	ACDBID	26:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -3215,11 +3223,13 @@ SectionDevice
 
 	EnableSequence
 		'DEC1 MUX':0:ADC2
+		'ADC2 MUX':0:INP2
 		'IIR1 INP1 MUX':0:DEC1
 	EndSequence
 
 	DisableSequence
 		'DEC1 MUX':0:ZERO
+		'ADC2 MUX':0:ZERO
 		'IIR1 INP1 MUX':0:ZERO
 	EndSequence
 
@@ -3346,9 +3356,17 @@ SectionDevice
 	Comment "Dual MIC Endfire Tx device"
 
 	EnableSequence
+	'DEC1 MUX':0:ADC1
+	'DEC2 MUX':0:ADC2
+	'MI2S_TX Channels':0:Two
+	'ADC2 MUX':0:INP3
 	EndSequence
 
 	DisableSequence
+	'DEC1 MUX':0:ZERO
+	'DEC2 MUX':0:ZERO
+	'ADC2 MUX':0:ZERO
+	'MI2S_TX Channels':0:One
 	EndSequence
 
 	ACDBID	6:2
@@ -3376,9 +3394,17 @@ SectionDevice
 	Comment "Dual MIC Endfire Tx device"
 
 	EnableSequence
+	'DEC1 MUX':0:ADC1
+	'DEC2 MUX':0:ADC2
+	'MI2S_TX Channels':0:Two
+	'ADC2 MUX':0:INP3
 	EndSequence
 
 	DisableSequence
+	'DEC1 MUX':0:ZERO
+	'DEC2 MUX':0:ZERO
+	'ADC2 MUX':0:ZERO
+	'MI2S_TX Channels':0:One
 	EndSequence
 
 	ACDBID	13:2
@@ -3445,11 +3471,13 @@ SectionDevice
 	EnableSequence
 		'TTY Mode':0:HCO
 		'DEC1 MUX':0:ADC2
+		'ADC2 MUX':0:INP2
 	EndSequence
 
 	DisableSequence
 		'TTY Mode':0:ZERO
 		'DEC1 MUX':0:ZERO
+		'ADC2 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	16:2
@@ -3485,10 +3513,12 @@ SectionDevice
 
 	EnableSequence
 		'DEC1 MUX':0:ADC2
+		'ADC2 MUX':0:INP2
 	EndSequence
 
 	DisableSequence
 		'DEC1 MUX':0:ZERO
+		'ADC2 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	16:2
@@ -3681,16 +3711,17 @@ SectionDevice
 
 	EnableSequence
 		'RX3 MIX1 INP1':0:RX1
-		'RDAC4 MUX':0:RDAC4 RX3
+		'RDAC4 MUX':0:RX3
 	EndSequence
 
 	DisableSequence
 		'RX3 MIX1 INP1':0:ZERO
-		'RDAC4 MUX':0:RDAC4 RX2
+		'RDAC4 MUX':0:ZERO
 	EndSequence
 
 	ACDBID  15:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -3724,7 +3755,7 @@ SectionDevice
 		'RX1 MIX1 INP1':0:RX1
 		'RX2 MIX1 INP1':0:RX2
 		'HPHL DAC Switch':1:1
-		'RDAC4 MUX':0:RDAC4 RX3
+		'RDAC4 MUX':0:RX3
 	EndSequence
 
 	DisableSequence
@@ -3732,7 +3763,7 @@ SectionDevice
 		'RX1 MIX1 INP1':0:ZERO
 		'RX2 MIX1 INP1':0:ZERO
 		'HPHL DAC Switch':1:0
-		'RDAC4 MUX':0:RDAC4 RX2
+		'RDAC4 MUX':0:ZERO
 	EndSequence
 
 	ACDBID	10:1
@@ -3776,16 +3807,17 @@ SectionDevice
 
 	EnableSequence
 		'RX3 MIX1 INP1':0:RX1
-		'RDAC4 MUX':0:RDAC4 RX3
+		'RDAC4 MUX':0:RX3
 	EndSequence
 
 	DisableSequence
 		'RX3 MIX1 INP1':0:ZERO
-		'RDAC4 MUX':0:RDAC4 RX2
+		'RDAC4 MUX':0:ZERO
 	EndSequence
 
 	ACDBID  15:1
 	EffectsMixerCTL "SRS TruMedia"
+	EC_REF_RXMixerCTL "I2S_RX"
 
 EndSection
 
@@ -4684,21 +4716,93 @@ SectionModifier
 EndSection
 
 SectionModifier
-        Name "Play Voice2"
+	Name "Play Voice2"
 
-        EnableSequence
-                'SEC_MI2S_RX_Voice Mixer Voice2':1:1
-                'Voice2_Tx Mixer PRI_MI2S_TX_Voice2':1:1
-        EndSequence
+	EnableSequence
+		'SEC_MI2S_RX_Voice Mixer Voice2':1:1
+		'Voice2_Tx Mixer PRI_MI2S_TX_Voice2':1:1
+	EndSequence
 
-        DisableSequence
-                'SEC_MI2S_RX_Voice Mixer Voice2':1:0
-                'Voice2_Tx Mixer PRI_MI2S_TX_Voice2':1:0
-        EndSequence
+	DisableSequence
+		'SEC_MI2S_RX_Voice Mixer Voice2':1:0
+		'Voice2_Tx Mixer PRI_MI2S_TX_Voice2':1:0
+	EndSequence
 
-        # ALSA PCMs
-        CapturePCM 13
-        PlaybackPCM 13
+	# ALSA PCMs
+	CapturePCM 13
+	PlaybackPCM 13
+
+EndSection
+
+SectionModifier
+	Name "Play Voice2BT SCO Rx"
+
+	EnableSequence
+	EndSequence
+
+	DisableSequence
+		'Internal BTSCO SampleRate':1:8000
+		'INTERNAL_BT_SCO_RX_Voice Mixer Voice2':1:0
+		'Voice2_Tx Mixer INTERNAL_BT_SCO_TX_Voice2':1:0
+	EndSequence
+
+	# ALSA PCMs
+	PlaybackPCM 13
+	CapturePCM 13
+
+EndSection
+
+SectionModifier
+	Name "Play Voice2BT SCO Tx"
+
+	EnableSequence
+		'Internal BTSCO SampleRate':1:8000
+		'INTERNAL_BT_SCO_RX_Voice Mixer Voice2':1:1
+		'Voice2_Tx Mixer INTERNAL_BT_SCO_TX_Voice2':1:1
+	EndSequence
+
+	DisableSequence
+	EndSequence
+
+	# ALSA PCMs
+	PlaybackPCM 13
+	CapturePCM 13
+
+EndSection
+
+SectionModifier
+	Name "PlayVoice2BT SCO WB Rx"
+
+	EnableSequence
+	EndSequence
+
+	DisableSequence
+		'Internal BTSCO SampleRate':1:8000
+		'INTERNAL_BT_SCO_RX_Voice Mixer Voice2':1:0
+		'Voice2_Tx Mixer INTERNAL_BT_SCO_TX_Voice2':1:0
+	EndSequence
+
+	# ALSA PCMs
+	PlaybackPCM 13
+	CapturePCM 13
+
+EndSection
+
+SectionModifier
+	Name "Play Voice2BT SCO WB Tx"
+
+	EnableSequence
+		'Internal BTSCO SampleRate':1:16000
+		'INTERNAL_BT_SCO_RX_Voice Mixer Voice2':1:1
+		'Voice2_Tx Mixer INTERNAL_BT_SCO_TX_Voice2':1:1
+	EndSequence
+
+	DisableSequence
+	EndSequence
+
+	# ALSA PCMs
+	PlaybackPCM 13
+	CapturePCM 13
 
 EndSection
 
