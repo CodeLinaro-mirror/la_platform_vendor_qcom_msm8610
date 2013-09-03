@@ -1,5 +1,5 @@
 TARGET_USES_QCOM_BSP := true
-TARGET_ENABLE_MSM8610 := true
+TARGET_USES_QCOM_SENSOR_PROXIMITY := false
 
 ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
