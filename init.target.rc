@@ -61,6 +61,10 @@ on post-fs-data
     mkdir /data/tombstones 0771 system system
     mkdir /tombstones/modem 0771 system system
 
+# import cne init file
+on post-fs
+    export LD_PRELOAD /vendor/lib/libNimsWrap.so
+
 # Allow usb charging to be disabled persistently
 on property:persist.usb.chgdisabled=1
     write /sys/class/power_supply/battery/charging_enabled 0
@@ -95,10 +99,6 @@ service thermal-engine /system/bin/thermal-engine
    class main
    user root
    group root
-   disabled
-
-on property:qcom.thermal=thermal-engine
-    start thermal-engine
 
 service qseecomd /system/bin/qseecomd
 	class late_start
