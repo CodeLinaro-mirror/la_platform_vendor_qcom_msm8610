@@ -95,6 +95,11 @@ ro.sys.fw.bg_apps_limit=20
 ro.qualcomm.cabl=1
 
 #
+# dirty ratio  value when enable UMS
+#
+ro.sys.umsdirtyratio=20
+
+#
 #DASH video streaming
 #Specify max allowed resolution/bandwidth for representations
 #Set allowed avsync window during playback
