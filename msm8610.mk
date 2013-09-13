@@ -63,3 +63,7 @@ LogSystem += dynamic_debug_mask.cfg
 LogSystem += cdrom_install.iso
 
 PRODUCT_PACKAGES += $(LogSystem)
+
+# Sensors feature definition file/s
+PRODUCT_COPY_FILES += \
+   frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml
