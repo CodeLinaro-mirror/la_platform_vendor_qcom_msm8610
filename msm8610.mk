@@ -67,3 +67,8 @@ PRODUCT_PACKAGES += $(LogSystem)
 # Sensors feature definition file/s
 PRODUCT_COPY_FILES += \
    frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml
+
+#PPPOE
+rp_pppoe := pppoe
+
+PRODUCT_PACKAGES += $(rp_pppoe)
