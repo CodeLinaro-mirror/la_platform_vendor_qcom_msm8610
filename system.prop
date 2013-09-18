@@ -150,3 +150,7 @@ ro.fm.transmitter=false
 
 #enable dsp gapless mode by default
 audio.offload.gapless.enabled=true
+
+#PPPOE config enable
+#
+ro.config.pppoe_enable=1
