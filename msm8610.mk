@@ -8,6 +8,8 @@ endif #TARGET_USES_QCOM_BSP
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8610/overlay
 
+-include $(QCPATH)/common/config/rendering-engine.mk
+
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
 # media_profiles and media_codecs xmls for 8610
 PRODUCT_COPY_FILES += device/qcom/msm8610/media/media_profiles_8610.xml:system/etc/media_profiles.xml \
