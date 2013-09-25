@@ -112,6 +112,9 @@ persist.env.fastdorm.enabled=true
 #
 ro.sys.umsdirtyratio=20
 
+# system prop for NFC DT
+ro.nfc.port=I2C
+
 #
 #DASH video streaming
 #Specify max allowed resolution/bandwidth for representations
