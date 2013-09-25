@@ -77,5 +77,14 @@ BOARD_CHARGER_ENABLE_SUSPEND := true
 # Add NON-HLOS files for ota upgrade
 ADD_RADIO_FILES ?= false
 TARGET_USE_QCOM_BIONIC_OPTIMIZATION := true
+TARGET_USES_INTERACTION_BOOST := true
 
-TARGET_ADDITIONAL_BOOTCLASSPATH := qcmediaplayer:oem-services:qcom.fmradio
+# Added to indicate that protobuf-c is supported in this build
+PROTOBUF_SUPPORTED := true
+
+TARGET_ADDITIONAL_BOOTCLASSPATH := qcom.fmradio:oem-services:qcmediaplayer
+
+HAVE_FT_FW_UPGRADE := true
+
+# Resource manager for audio-video usecases
+BOARD_USES_RESOURCE_MANAGER:= true
