@@ -61,6 +61,10 @@ mm.enable.qcom_parser=131071
 vidc.debug.level=1
 
 #
+# system props for widevine
+#
+persist.gralloc.cp.level3=1
+
 #
 # system props for the data modules
 #
