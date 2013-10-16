@@ -3468,7 +3468,7 @@ SectionDevice
 	'MI2S_TX Channels':0:One
 	EndSequence
 
-	ACDBID	6:2
+	ACDBID	118:2
 	EffectsMixerCTL "SRS TruMedia"
 
 EndSection
@@ -3490,23 +3490,17 @@ EndSection
 
 SectionDevice
 	Name "Speaker DMIC Endfire"
-	Comment "Dual MIC Endfire Tx device"
+	Comment "Handset Tx device"
 
 	EnableSequence
-	'DEC1 MUX':0:ADC1
-	'DEC2 MUX':0:ADC2
-	'MI2S_TX Channels':0:Two
-	'ADC2 MUX':0:INP3
+		'DEC1 MUX':0:ADC1
 	EndSequence
 
 	DisableSequence
-	'DEC1 MUX':0:ZERO
-	'DEC2 MUX':0:ZERO
-	'ADC2 MUX':0:ZERO
-	'MI2S_TX Channels':0:One
+		'DEC1 MUX':0:ZERO
 	EndSequence
 
-	ACDBID	13:2
+	ACDBID	4:2
 	EffectsMixerCTL "SRS TruMedia"
 
 EndSection
