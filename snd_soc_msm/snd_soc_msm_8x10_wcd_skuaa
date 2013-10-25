@@ -2938,6 +2938,99 @@ SectionVerb
 
 EndSection
 }
+SectionUseCase."QCHAT" {
+Comment "QCHAT use case"
+SectionVerb
+        Name "QCHAT"
+
+        EnableSequence
+                'SEC_MI2S_RX_Voice Mixer QCHAT':1:1
+                'QCHAT_Tx Mixer PRI_MI2S_TX_QCHAT':1:1
+        EndSequence
+
+        DisableSequence
+                'SEC_MI2S_RX_Voice Mixer QCHAT':1:0
+                'QCHAT_Tx Mixer PRI_MI2S_TX_QCHAT':1:0
+        EndSequence
+
+        # ALSA PCMs
+        PlaybackPCM 14
+        CapturePCM 14
+
+EndSection
+
+SectionVerb
+        Name "QCHATBT SCO Rx"
+
+        EnableSequence
+        EndSequence
+
+        DisableSequence
+                'Internal BTSCO SampleRate':1:8000
+                'INTERNAL_BT_SCO_RX_Voice Mixer QCHAT':1:0
+                'QCHAT_Tx Mixer INTERNAL_BT_SCO_TX_QCHAT':1:0
+        EndSequence
+
+        # ALSA PCMs
+        PlaybackPCM 14
+        CapturePCM 14
+
+EndSection
+
+SectionVerb
+        Name "QCHATBT SCO Tx"
+
+        EnableSequence
+                'Internal BTSCO SampleRate':1:8000
+                'INTERNAL_BT_SCO_RX_Voice Mixer QCHAT':1:1
+                'QCHAT_Tx Mixer INTERNAL_BT_SCO_TX_QCHAT':1:1
+        EndSequence
+
+        DisableSequence
+        EndSequence
+
+        # ALSA PCMs
+        PlaybackPCM 14
+        CapturePCM 14
+
+EndSection
+
+SectionVerb
+        Name "QCHATBT SCO WB Rx"
+
+        EnableSequence
+        EndSequence
+
+        DisableSequence
+                'Internal BTSCO SampleRate':1:8000
+                'INTERNAL_BT_SCO_RX_Voice Mixer QCHAT':1:0
+                'QCHAT_Tx Mixer INTERNAL_BT_SCO_TX_QCHAT':1:0
+        EndSequence
+
+        # ALSA PCMs
+        PlaybackPCM 14
+        CapturePCM 14
+
+EndSection
+
+SectionVerb
+        Name "QCHATBT SCO WB Tx"
+
+        EnableSequence
+                'Internal BTSCO SampleRate':1:16000
+                'INTERNAL_BT_SCO_RX_Voice Mixer QCHAT':1:1
+                'QCHAT_Tx Mixer INTERNAL_BT_SCO_TX_QCHAT':1:1
+        EndSequence
+
+        DisableSequence
+        EndSequence
+
+        # ALSA PCMs
+        PlaybackPCM 14
+        CapturePCM 14
+
+EndSection
+}
 SectionDevice
 	Name "Earpiece"
 	Comment "Handset Rx device"
@@ -3363,7 +3456,9 @@ SectionDevice
 
 	EnableSequence
 	'DEC1 MUX':0:ADC1
+	'DEC1 Volume':1:68
 	'DEC2 MUX':0:ADC2
+	'DEC2 Volume':1:70
 	'MI2S_TX Channels':0:Two
 	'ADC2 MUX':0:INP3
 	EndSequence
@@ -3375,7 +3470,7 @@ SectionDevice
 	'MI2S_TX Channels':0:One
 	EndSequence
 
-	ACDBID	6:2
+	ACDBID	118:2
 	EffectsMixerCTL "SRS TruMedia"
 
 EndSection
@@ -3397,23 +3492,17 @@ EndSection
 
 SectionDevice
 	Name "Speaker DMIC Endfire"
-	Comment "Dual MIC Endfire Tx device"
+	Comment "Handset Tx device"
 
 	EnableSequence
-	'DEC1 MUX':0:ADC1
-	'DEC2 MUX':0:ADC2
-	'MI2S_TX Channels':0:Two
-	'ADC2 MUX':0:INP3
+		'DEC1 MUX':0:ADC1
 	EndSequence
 
 	DisableSequence
-	'DEC1 MUX':0:ZERO
-	'DEC2 MUX':0:ZERO
-	'ADC2 MUX':0:ZERO
-	'MI2S_TX Channels':0:One
+		'DEC1 MUX':0:ZERO
 	EndSequence
 
-	ACDBID	13:2
+	ACDBID	4:2
 	EffectsMixerCTL "SRS TruMedia"
 
 EndSection
@@ -6485,6 +6574,97 @@ SectionModifier
 	# ALSA PCMs
 	CapturePCM 15
 	PlaybackPCM 15
+
+EndSection
+
+SectionModifier
+	Name "Play QCHAT"
+
+	EnableSequence
+		'SEC_MI2S_RX_Voice Mixer QCHAT':1:1
+		'QCHAT_Tx Mixer PRI_MI2S_TX_QCHAT':1:1
+	EndSequence
+
+	DisableSequence
+		'SEC_MI2S_RX_Voice Mixer QCHAT':1:0
+		'QCHAT_Tx Mixer PRI_MI2S_TX_QCHAT':1:0
+	EndSequence
+
+	# ALSA PCMs
+	CapturePCM 14
+	PlaybackPCM 14
+
+EndSection
+
+SectionModifier
+	Name "Play QCHATBT SCO Rx"
+
+	EnableSequence
+	EndSequence
+
+	DisableSequence
+		'Internal BTSCO SampleRate':1:8000
+		'INTERNAL_BT_SCO_RX_Voice Mixer QCHAT':1:0
+		'QCHAT_Tx Mixer INTERNAL_BT_SCO_TX_QCHAT':1:0
+	EndSequence
+
+	# ALSA PCMs
+	PlaybackPCM 14
+	CapturePCM 14
+
+EndSection
+
+SectionModifier
+	Name "Play QCHATBT SCO Tx"
+
+	EnableSequence
+		'Internal BTSCO SampleRate':1:8000
+		'INTERNAL_BT_SCO_RX_Voice Mixer QCHAT':1:1
+		'QCHAT_Tx Mixer INTERNAL_BT_SCO_TX_QCHAT':1:1
+	EndSequence
+
+	DisableSequence
+	EndSequence
+
+	# ALSA PCMs
+	PlaybackPCM 14
+	CapturePCM 14
+
+EndSection
+
+SectionModifier
+	Name "PlayQCHATBT SCO WB Rx"
+
+	EnableSequence
+	EndSequence
+
+	DisableSequence
+		'Internal BTSCO SampleRate':1:8000
+		'INTERNAL_BT_SCO_RX_Voice Mixer QCHAT':1:0
+		'QCHAT_Tx Mixer INTERNAL_BT_SCO_TX_QCHAT':1:0
+	EndSequence
+
+	# ALSA PCMs
+	PlaybackPCM 14
+	CapturePCM 14
+
+EndSection
+
+SectionModifier
+	Name "Play QCHATBT SCO WB Tx"
+
+	EnableSequence
+		'Internal BTSCO SampleRate':1:16000
+		'INTERNAL_BT_SCO_RX_Voice Mixer QCHAT':1:1
+		'QCHAT_Tx Mixer INTERNAL_BT_SCO_TX_QCHAT':1:1
+	EndSequence
+
+	DisableSequence
+	EndSequence
+
+	# ALSA PCMs
+	PlaybackPCM 14
+	CapturePCM 14
 
 EndSection
 # End of master file
