@@ -62,6 +62,9 @@ mm.enable.qcom_parser=37491
 # 1:ERROR 2:HIGH 4:LOW 0:NOlogs 7:AllLogs
 vidc.debug.level=1
 
+# VIDC: Check the H264 profile and reject HP & MP
+vidc.dec.profile.check=1
+
 #
 # system props for widevine
 #
