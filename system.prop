@@ -137,3 +137,6 @@ tunnel.audio.encode = false
 #PPPOE config enable
 #
 ro.config.pppoe_enable=1
+
+# system prop for storage test
+ro.external.sd.path=/storage/sdcard1
