@@ -9,6 +9,13 @@ DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8610/overlay
 
 -include $(QCPATH)/common/config/rendering-engine.mk
 
+#This is font rendering engine feature switch
+ifneq ($(strip($(PRODUCT_RENDERING_ENGINE_REVLOAD))),)
+ifeq (exist,$(shell if test -f $(PRODUCT_RENDERING_ENGINE_REVLOAD); then echo "exist"; else echo "noexist"; fi))
+    MULTI_LANG_ENGINE := REVERIE
+endif
+endif
+
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
 # media_profiles and media_codecs xmls for 8610
 PRODUCT_COPY_FILES += device/qcom/msm8610/media/media_profiles_8610.xml:system/etc/media_profiles.xml \
