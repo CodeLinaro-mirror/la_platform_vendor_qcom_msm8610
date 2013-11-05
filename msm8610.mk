@@ -57,6 +57,11 @@ PRODUCT_PACKAGES += \
     libantradio \
     antradio_app
 
+# Drm Start
+PRODUCT_PACKAGES += \
+    BorqsDrm
+# Drm End
+
 #LogSystem
 LogSystem := Logkit
 LogSystem += SystemAgent
