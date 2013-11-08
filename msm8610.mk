@@ -10,10 +10,8 @@ DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8610/overlay
 -include $(QCPATH)/common/config/rendering-engine.mk
 
 #This is font rendering engine feature switch
-ifneq ($(strip($(PRODUCT_RENDERING_ENGINE_REVLOAD))),)
-ifeq (exist,$(shell if test -f $(PRODUCT_RENDERING_ENGINE_REVLOAD); then echo "exist"; else echo "noexist"; fi))
+ifneq (,$(strip $(wildcard $(PRODUCT_RENDERING_ENGINE_REVLOAD))))
     MULTI_LANG_ENGINE := REVERIE
-endif
 endif
 
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
@@ -51,6 +49,8 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8610/WCNSS_qcom_cfg.ini:system/etc/wifi/WCNSS_qcom_cfg.ini \
     device/qcom/msm8610/WCNSS_qcom_wlan_nv.bin:persist/WCNSS_qcom_wlan_nv.bin
 
+PRODUCT_PACKAGES += wcnss_service
+
 #ANT stack
 PRODUCT_PACKAGES += \
     AntHalService \
@@ -68,6 +68,7 @@ LogSystem += diag_mdlog
 LogSystem += rootagent
 LogSystem += init.qcom.rootagent.sh
 LogSystem += dynamic_debug_mask.cfg
+LogSystem += cdrom_install.iso
 
 PRODUCT_PACKAGES += $(LogSystem)
 
