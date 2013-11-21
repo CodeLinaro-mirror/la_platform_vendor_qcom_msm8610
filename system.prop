@@ -143,3 +143,6 @@ ro.config.pppoe_enable=1
 
 # system prop for storage test
 ro.external.sd.path=/storage/sdcard1
+#Audio Resourcemanager exceptions
+#by enabling following flag to true we support pcm camcorder recording
+rm.audio.exceptions = false
