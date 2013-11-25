@@ -152,3 +152,6 @@ ro.external.sd.path=/storage/sdcard1
 ro.fm.transmitter=false
 
 dalvik.vm.jit.codecachesize=0
+#Audio Resourcemanager exceptions
+#by enabling following flag to true we support pcm camcorder recording
+rm.audio.exceptions = false
