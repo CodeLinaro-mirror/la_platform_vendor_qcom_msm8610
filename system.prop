@@ -25,7 +25,7 @@ persist.radio.atfwd.start=false
 #
 # system props for the cne module
 #
-persist.cne.feature=1
+persist.cne.feature=4
 # system prop for override memlimit to enable cne
 persist.cne.override.memlimit=1
 
@@ -140,3 +140,8 @@ ro.config.pppoe_enable=1
 
 # system prop for storage test
 ro.external.sd.path=/storage/sdcard1
+
+#
+#System property for FM transmitter
+#
+ro.fm.transmitter=false
