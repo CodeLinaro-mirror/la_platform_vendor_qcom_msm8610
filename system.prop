@@ -116,7 +116,7 @@ ro.qualcomm.cabl=1
 persist.env.fastdorm.enabled=true
 
 #system props for restore modem_pref support
-persist.radio.restore_mode_pref 1
+persist.radio.restore_mode_pref=1
 
 #
 # dirty ratio  value when enable UMS
@@ -143,6 +143,8 @@ ro.config.pppoe_enable=1
 
 # system prop for storage test
 ro.external.sd.path=/storage/sdcard1
-#Audio Resourcemanager exceptions
-#by enabling following flag to true we support pcm camcorder recording
-rm.audio.exceptions = false
+
+#
+#System property for FM transmitter
+#
+ro.fm.transmitter=false
