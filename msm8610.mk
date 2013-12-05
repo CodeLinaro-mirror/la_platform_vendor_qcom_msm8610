@@ -40,6 +40,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     system/bluetooth/data/main.le.conf:system/etc/bluetooth/main.conf
 
+# splash img
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8610/splash.img:splash.img
+
 #fstab.qcom & init.qcom.spec.switch.rc
 PRODUCT_PACKAGES += fstab.qcom \
     init.qcom.spec.switch.rc
