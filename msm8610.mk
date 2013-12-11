@@ -40,6 +40,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     system/bluetooth/data/main.le.conf:system/etc/bluetooth/main.conf
 
+# splash img
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8610/splash.img:splash.img
+
 #fstab.qcom & init.qcom.spec.switch.rc
 PRODUCT_PACKAGES += fstab.qcom \
     init.qcom.spec.switch.rc
@@ -49,7 +53,8 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8610/WCNSS_qcom_cfg.ini:system/etc/wifi/WCNSS_qcom_cfg.ini \
     device/qcom/msm8610/WCNSS_qcom_wlan_nv.bin:persist/WCNSS_qcom_wlan_nv.bin
 
-PRODUCT_PACKAGES += wcnss_service
+PRODUCT_PACKAGES += wcnss_service \
+                    pronto_wlan.ko
 
 #ANT stack
 PRODUCT_PACKAGES += \
