@@ -102,6 +102,9 @@ ro.sys.fw.bg_apps_limit=20
 # System property for cabl
 ro.qualcomm.cabl=1
 
+# Enable Fast Dormancy
+persist.env.fastdorm.enabled=true
+
 #
 #DASH video streaming
 #Specify max allowed resolution/bandwidth for representations
