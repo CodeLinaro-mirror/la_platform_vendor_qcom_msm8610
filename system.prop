@@ -82,6 +82,11 @@ persist.timed.enable=true
 ro.opengles.version=196608
 
 #
+# system prop for graphics driver to determine how much memory
+# to reserve for visibility stream buffers
+#
+ro.graphics.memory=low
+#
 # System props for telephony
 # System prop to turn on CdmaLTEPhone always
 telephony.lteOnCdmaDevice=1
