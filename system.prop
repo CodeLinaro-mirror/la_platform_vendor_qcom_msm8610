@@ -145,3 +145,5 @@ ro.external.sd.path=/storage/sdcard1
 #System property for FM transmitter
 #
 ro.fm.transmitter=false
+
+dalvik.vm.jit.codecachesize=0
