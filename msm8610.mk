@@ -40,6 +40,10 @@ PRODUCT_COPY_FILES += \
 
 #fstab.qcom
 PRODUCT_PACKAGES += fstab.qcom
+
+#spec service
+PRODUCT_PACKAGES += init.qti.carrier.rc
+
 PRODUCT_COPY_FILES += \
     device/qcom/msm8610/WCNSS_cfg.dat:system/etc/firmware/wlan/prima/WCNSS_cfg.dat \
     device/qcom/msm8610/WCNSS_qcom_cfg.ini:system/etc/wifi/WCNSS_qcom_cfg.ini \
