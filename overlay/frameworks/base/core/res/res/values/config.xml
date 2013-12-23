@@ -87,4 +87,7 @@
         <item>0</item>
         <item>0</item>
     </integer-array>
+
+   <!-- Whether cpu boost is enabled for overscroller fling. -->
+   <bool name="config_enableCpuBoostForOverScrollerFling">true</bool>
 </resources>
