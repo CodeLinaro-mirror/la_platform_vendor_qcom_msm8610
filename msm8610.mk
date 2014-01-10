@@ -77,6 +77,10 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     device/qcom/msm8610/whitelist_appops.xml:system/etc/whitelist_appops.xml
 
+#Set default profile to FUT
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.sys.logkit.ctrlcode=1
+
 # NFC packages
 ifeq ($(BOARD_HAVE_QCA_NFC),true)
 PRODUCT_PACKAGES += \
