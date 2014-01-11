@@ -105,6 +105,9 @@ ro.qualcomm.cabl=1
 # Enable Fast Dormancy
 persist.env.fastdorm.enabled=true
 
+# system prop for NFC DT
+ro.nfc.port=I2C
+
 #
 #DASH video streaming
 #Specify max allowed resolution/bandwidth for representations
