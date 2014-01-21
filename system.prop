@@ -123,6 +123,9 @@ persist.radio.restore_mode_pref=1
 #
 ro.sys.umsdirtyratio=20
 
+# Enable RST packet drop
+persist.data.tcp_rst_drop=true
+
 # system prop for NFC DT
 ro.nfc.port=I2C
 
