@@ -83,6 +83,23 @@ LogSystem += cdrom_install.iso
 
 PRODUCT_PACKAGES += $(LogSystem)
 
+
+# Modem Test Config File
+ModemConfig := cmcc_default.mbn
+ModemConfig += cmcc_field.mbn
+ModemConfig += cmcc_lab_csfb.mbn
+ModemConfig += cmcc_lab.mbn
+ModemConfig += cta_cdma.mbn
+ModemConfig += cta_default.mbn
+ModemConfig += cta_tds_cdma.mbn
+ModemConfig += ct.mbn
+ModemConfig += gcf_2g_protocol_343.mbn
+ModemConfig += gcf_2g_sim.mbn
+ModemConfig += gcf_3g_sim.mbn
+ModemConfig += gcf_default.mbn
+
+PRODUCT_PACKAGES += $(ModemConfig)
+
 # Sensors feature definition file/s
 PRODUCT_COPY_FILES += \
    frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml
