@@ -101,3 +101,7 @@ PRODUCT_COPY_FILES += \
 endif # BOARD_HAVE_QCA_NFC
 
 PRODUCT_LOCALES += th_TH vi_VN tl_PH hi_IN ar_EG ru_RU tr_TR pt_BR bn_IN mr_IN ta_IN te_IN zh_HK in_ID
+
+#PPPOE
+rp_pppoe := pppoe
+PRODUCT_PACKAGES += $(rp_pppoe)
