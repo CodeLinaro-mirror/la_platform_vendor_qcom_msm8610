@@ -58,6 +58,14 @@
             />
     </RelativeLayout>
 
+    <ImageView android:id="@+id/tasklistSwitch"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:scaleType="center"
+        android:src="@drawable/ic_tasklist_switch"
+        android:layout_toStartOf="@+id/header_debug_info"
+    />
+
     <TextView
         android:id="@+id/header_debug_info"
         android:visibility="invisible"
