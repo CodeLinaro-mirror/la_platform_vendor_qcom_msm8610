@@ -83,7 +83,7 @@ TARGET_USES_INTERACTION_BOOST := false
 # Added to indicate that protobuf-c is supported in this build
 PROTOBUF_SUPPORTED := true
 
-TARGET_ADDITIONAL_BOOTCLASSPATH := qcom.fmradio:oem-services:qcmediaplayer
+TARGET_ADDITIONAL_BOOTCLASSPATH := qcom.fmradio:oem-services:qcmediaplayer:vcard
 
 HAVE_FT_FW_UPGRADE := true
 
