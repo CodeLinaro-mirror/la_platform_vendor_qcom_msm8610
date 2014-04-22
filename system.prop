@@ -154,3 +154,6 @@ audio.offload.gapless.enabled=true
 #PPPOE config enable
 #
 ro.config.pppoe_enable=1
+
+#additional max allowed background services on bootup
+persist.added_boot_bgservices=4
