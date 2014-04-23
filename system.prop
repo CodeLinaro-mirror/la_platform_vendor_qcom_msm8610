@@ -154,3 +154,9 @@ audio.offload.gapless.enabled=true
 #PPPOE config enable
 #
 ro.config.pppoe_enable=1
+
+#additional max allowed background services on bootup
+persist.added_boot_bgservices=4
+
+#Set read only default composition for USB
+ro.sys.usb.default.config=diag,serial_smd,serial_tty,rmnet_bam,mass_storage,adb
