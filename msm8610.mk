@@ -23,6 +23,13 @@ $(call inherit-product, frameworks/native/build/phone-hdpi-512-dalvik-heap.mk)
 PRODUCT_NAME := msm8610
 PRODUCT_DEVICE := msm8610
 
+-include $(QCPATH)/common/config/rendering-engine.mk
+
+# font rendering engine feature switch
+ifneq (,$(strip $(wildcard $(PRODUCT_RENDERING_ENGINE_REVLOAD))))
+    MULTI_LANG_ENGINE := REVERIE
+endif
+
 PRODUCT_BOOT_JARS += qcmediaplayer:oem-services:qcom.fmradio:org.codeaurora.Performance:vcard
 
 # Audio configuration file
