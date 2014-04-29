@@ -59,6 +59,9 @@ mm.enable.qcom_parser=131071
 #
 mm.enable.customavsync=1
 
+# system prop to check for MPEG4 DP HW support
+mm.mpeg4dp.hw.support=true
+
 # VIDC: debug_levels
 # 1:ERROR 2:HIGH 4:LOW 0:NOlogs 7:AllLogs
 vidc.debug.level=1
