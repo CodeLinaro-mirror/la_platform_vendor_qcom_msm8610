@@ -31,7 +31,8 @@
 <resources>
    <!-- Whether cpu boost is enabled for overscroller fling. -->
    <bool name="config_enableCpuBoostForOverScrollerFling">true</bool>
-
+   <!-- Whether cpu boost is enabled for horizontal scroll. -->
+   <bool name="config_enableCpuBoostForScroller">true</bool>
    <!-- Is device LTE Capable -->
    <bool name="config_lte_capable">false</bool>
 </resources>
