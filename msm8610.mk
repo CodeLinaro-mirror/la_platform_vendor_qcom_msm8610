@@ -118,8 +118,10 @@ endif
 
 endif # BOARD_HAVE_QCA_NFC
 PRODUCT_BOOT_JARS += qcmediaplayer \
-                     oem-services \
-                     qcom.fmradio \
                      org.codeaurora.Performance \
                      vcard \
                      tcmiface
+ifneq ($(strip $(QCPATH)),)
+PRODUCT_BOOT_JARS += qcom.fmradio
+PRODUCT_BOOT_JARS += oem-services
+endif
