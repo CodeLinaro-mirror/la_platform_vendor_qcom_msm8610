@@ -1,5 +1,6 @@
 TARGET_USES_QCOM_BSP := true
 TARGET_USES_QCA_NFC := other
+TARGET_DEVICE_NAME_LOW_END := true
 
 ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
