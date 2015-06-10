@@ -156,3 +156,6 @@ persist.added_boot_bgservices=4
 
 #property to set minimum frequency as 787Mhz by default
 ro.min_freq_0=787200
+
+#system property for DRM
+drm.service.enabled=true
