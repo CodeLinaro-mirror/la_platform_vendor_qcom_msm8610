@@ -121,7 +121,9 @@ endif # BOARD_HAVE_QCA_NFC
 PRODUCT_BOOT_JARS += qcmediaplayer \
                      org.codeaurora.Performance \
                      vcard \
-                     tcmiface
+                     tcmiface \
+                     com.qti.dpmframework
+
 ifneq ($(strip $(QCPATH)),)
 PRODUCT_BOOT_JARS += qcom.fmradio
 PRODUCT_BOOT_JARS += oem-services
